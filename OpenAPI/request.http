@@ -1,0 +1,69 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@BaseUrl=https://localhost:7238
+@ProjectManager=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJtb2hhbWVkQGV4YW1wbGUuY29tIiwiZmFtaWx5X25hbWUiOiJBbGkiLCJnaXZlbl9uYW1lIjoiTWFuYWdlciIsInJvbGUiOiJQcm9qZWN0TWFuYWdlciIsInBlcm1pc3Npb24iOlsicHJvamVjdDpjcmVhdGUiLCJwcm9qZWN0OnJlYWQiLCJwcm9qZWN0OnVwZGF0ZSIsInByb2plY3Q6ZGVsZXRlIiwicHJvamVjdDptYW5hZ2VfYnVkZ2V0IiwidGFzazpyZWFkIiwidGFzazp1cGRhdGUiLCJ0YXNrOmRlbGV0ZSIsInRhc2s6Y29tbWVudCIsIlRhc2s6dXBkYXRlX3N0YXR1cyIsIlRhc2s6YXNzaWduX3VzZXIiXSwibmJmIjoxNzY0NjczNzAyLCJleHAiOjI1MzQwMjI5MzYwMCwiaWF0IjoxNzY0NjczNzAyLCJpc3MiOiJsb2NhbGhvc3QiLCJhdWQiOiJsb2NhbGhvc3QifQ.YOSO8Kq2HhYh6WPT7MFlRF6U64EnYAkpwJGVLpKauY0
+@Team=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiZW1haWwiOiJtb2hhbWVkQGV4YW1wbGUuY29tIiwiZmFtaWx5X25hbWUiOiJBbGkiLCJnaXZlbl9uYW1lIjoiT21hciIsInJvbGUiOiJUZWFtIiwicGVybWlzc2lvbiI6WyJQcm9qZWN0OnVwZGF0ZSIsIlRhc2s6cmVhZCIsIlRhc2s6dXBkYXRlX3N0YXR1cyJdLCJuYmYiOjE3NjQ2NzExODksImV4cCI6MjUzNDAyMjkzNjAwLCJpYXQiOjE3NjQ2NzExODksImlzcyI6ImxvY2FsaG9zdCIsImF1ZCI6ImxvY2FsaG9zdCJ9.rpg3Acx9brqYJF94kbr3aCpJbRKTWeHaXuRyVGcTZ1I
+
+
+###Open Api Documentation V1
+GET {{BaseUrl}}/openapi/v1.json
+
+###Open Api Documentation V1
+GET {{BaseUrl}}/openapi/v2.json
+
+
+###Get All Project
+GET {{BaseUrl}}/api/Project
+Authorization: Bearer {{Team}}
+
+
+###Get Project By Id
+GET {{BaseUrl}}/api/Project/1
+Authorization: Bearer {{ProjectManager}}
+
+
+###Create Project
+POST {{BaseUrl}}/api/Project
+Content-Type: application/json
+Authorization: Bearer {{ProjectManager}}
+
+{
+  "name": "test team role",
+  "description": "POC",
+  "expectedStartDate": "2025-06-01T00:00:00Z",
+  "budget": 10000
+}
+
+
+
+
+
+#############
+
+
+#####Generate Token Endpoint
+POST {{BaseUrl}}/api/token/generate
+Content-type:application/json
+
+
+{
+  "Id": "3",
+  "FirstName": "Manager",
+  "LastName": "Ali",
+  "Email": "mohamed@example.com",
+  "Permissions": [
+    "project:create",
+    "project:read",
+    "project:update",
+    "project:delete",
+    "project:manage_budget",
+    "task:read",
+    "task:update",
+    "task:delete",
+    "task:comment",
+    "Task:update_status",
+    "Task:assign_user"
+  ],
+  "Roles": [
+    "ProjectManager"
+  ]
+}
